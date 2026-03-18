@@ -3,8 +3,8 @@ import { SocialLinks } from "@shared/components/social-links";
 
 export function Footer() {
   return (
-    <footer className="flex w-full flex-col items-center gap-10 border-t border-border px-4 py-8">
-      <div className="flex w-full max-w-6xl items-start justify-between">
+    <footer className="flex w-full flex-col items-center gap-10 border-t border-border py-8">
+      <div className="flex w-full max-w-6xl px-4 items-start justify-between">
         <div>
           <Logo />
         </div>
