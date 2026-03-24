@@ -1,0 +1,68 @@
+---
+title: 'O que São Closures no JavaScript?'
+excerpt: 'Closures é um conceito fundamental em JavaScript. Conforme o MDN, independente do nível de experiência, muitos profissionais ainda possuem dúvidas a respeito do que são closures.'
+date: 2024-09-10
+readTime: '4 min'
+tag: JavaScript
+published: true
+image: /images/posts/closures/closures.png
+---
+
+# O que São Closures?
+
+Em JavaScript, as Closures são criadas sempre que uma função é criada, onde uma função interna tem acesso às variáveis da função externa, assim criando uma cadeia de escopos, sendo eles: escopo local, o escopo da função externa e o escopo global.
+
+## Exemplo 1
+
+```javascript
+const showName = () => {
+  const name = 'Otavio'
+
+  function fullName() {
+    const lastName = 'Junio'
+    console.log(name + ' ' + lastName)
+  }
+
+  return fullName
+}
+
+const name = showName()
+name() // 'Otavio Junio'
+```
+
+No exemplo acima, temos duas funções: uma externa (showName) e uma interna (fullName). A função fullName possui uma variável declarada em seu escopo local, mas também tem acesso às variáveis dentro da função externa showName.
+
+## Exemplo 2
+
+```javascript
+function count() {
+  let num = 0
+
+  function increment() {
+    num++
+    console.log(num)
+  }
+
+  function decrement() {
+    num--
+    console.log(num)
+  }
+
+  return { increment, decrement }
+}
+
+const activeCount = count()
+
+activeCount.increment() // 1
+activeCount.decrement() // 0
+```
+
+Na função count, temos uma variável num e outras duas funções, increment e decrement. Tanto a função increment quanto a decrement têm acesso às variáveis dentro da função externa count.
+
+# Como isso é possível?
+
+O JavaScript procura uma variável primeiro no próprio escopo da função e, se não a encontrar, busca no escopo da função pai, e assim por diante, até alcançar o escopo global. Isso é um conceito do escopo léxico no JavaScript.
+
+# Observações finais
+
+Entender os detalhes básicos de como as closures funcionam torna muito mais fácil detectá-las em nossos códigos, sem mencionar que evita muita dor de cabeça na hora de depurar.
