@@ -1,6 +1,6 @@
 import { ToggleThemeButton } from '@/client/shared/components/toggleThemeButton'
 import { Logo } from '@shared/components/logo'
-import { SocialLinks } from '@shared/components/social-links'
+import { SocialLinks } from '@/client/shared/components/socialLinks'
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
         <div>
           <Logo />
         </div>
-        <div className='flex items-center gap-2'>
+        <div className="flex items-center gap-2">
           <SocialLinks />
           <ToggleThemeButton />
         </div>

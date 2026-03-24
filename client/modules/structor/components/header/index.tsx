@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { Logo } from '@/client/shared/components/logo'
-import { SocialLinks } from '@shared/components/social-links'
+import { SocialLinks } from '@/client/shared/components/socialLinks'
 import { ToggleThemeButton } from '@/client/shared/components/toggleThemeButton'
 
 const navLinks = [
