@@ -1,5 +1,6 @@
-import { Logo } from "@shared/components/logo";
-import { SocialLinks } from "@shared/components/social-links";
+import { ToggleThemeButton } from '@/client/shared/components/toggleThemeButton'
+import { Logo } from '@shared/components/logo'
+import { SocialLinks } from '@shared/components/social-links'
 
 export function Footer() {
   return (
@@ -8,11 +9,14 @@ export function Footer() {
         <div>
           <Logo />
         </div>
-        <SocialLinks />
+        <div className='flex items-center gap-2'>
+          <SocialLinks />
+          <ToggleThemeButton />
+        </div>
       </div>
       <span className="text-sm md:text-base text-muted-foreground">
         &copy; {new Date().getFullYear()} rubensjunio. Todos os direitos reservados.
       </span>
     </footer>
-  );
+  )
 }

@@ -1,6 +1,3 @@
-
 export default function Page() {
-  return (
-    <div>ols</div>
-  )
+  return <div>ols</div>
 }
