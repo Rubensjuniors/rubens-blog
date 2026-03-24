@@ -1,73 +1,71 @@
-import { ArticleCard } from '@/client/shared/components/articleCard'
-import { RecentArticleCard } from '@/client/shared/components/articleCard/recentArticleCard'
+import Link from 'next/link'
+import { articles } from '#content'
+import { ArticleCard } from '@shared/components/articleCard'
+import { RecentArticleCard } from '@shared/components/articleCard/recentArticleCard'
 
-const articles = [
-  {
-    title: 'Escopos no JavaScript: Global, Local, Bloco e Léxico',
-    excerpt:
-      'O conceito de escopo é fundamental no JavaScript. Entender cada tipo — global, de função, de bloco e léxico — é essencial para escrever um código eficiente, previsível e livre de bugs sutis.',
-    date: '10 set 2024',
-    readTime: '4 min',
-    image: '/article-eventloop.jpg',
-    tag: 'JavaScript',
-    featured: true
-  },
-  {
-    title: 'O que São Closures no JavaScript?',
-    excerpt:
-      'Closures é um conceito fundamental em JavaScript. Conforme o MDN, muitos profissionais ainda possuem dúvidas a respeito do que são closures.',
-    date: '10 set 2024',
-    readTime: '3 min',
-    image: '/article-eventloop.jpg',
-    tag: 'JavaScript'
-  },
-  {
-    title: 'Pilha de Chamadas — Call Stack',
-    excerpt:
-      'Como o JavaScript gerencia o fluxo de execução das suas funções? A resposta está na pilha de chamadas (call stack).',
-    date: '08 set 2024',
-    readTime: '5 min',
-    image: '/article-eventloop.jpg',
-    tag: 'Fundamentos'
-  },
-  {
-    title: 'Event Loop: Como o JS Lida com Assincronismo',
-    excerpt:
-      'O Event Loop é o coração da execução assíncrona no JavaScript. Entenda como callbacks, promises e microtasks se encaixam.',
-    date: '02 set 2024',
-    readTime: '6 min',
-    image: '/article-eventloop.jpg',
-    tag: 'JavaScript'
-  },
-  {
-    title: 'React Hooks: useState e useEffect na Prática',
-    excerpt:
-      'Um guia prático sobre os dois hooks mais utilizados no React. Como e quando usar, armadilhas comuns e boas práticas.',
-    date: '28 ago 2024',
-    readTime: '7 min',
-    image: '/article-eventloop.jpg',
-    tag: 'React'
-  }
-]
+const RECENT_LIMIT = 4
 
 export function ArticlesSection() {
-  const featured = articles.find((a) => a.featured)
-  const regular = articles.filter((a) => !a.featured)
-  const filtered = regular
+  const published = articles
+    .filter((a) => a.published)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+
+  const [featured, ...rest] = published
+  const recent = rest.slice(0, RECENT_LIMIT)
+
   return (
     <section className="space-y-6">
-      <div className="space-y-1">
-        <h2 className="text-xl font-display font-medium tracking-tight flex items-center gap-1">
-          <span className="bg-primary w-1 h-5 block rounded-full" /> Artigos
-        </h2>
-        <p className="text-sm text-muted-foreground">Conteúdo técnico sobre desenvolvimento web</p>
+      <div className="flex items-end justify-between">
+        <div className="space-y-1">
+          <h2 className="text-xl font-display font-medium tracking-tight flex items-center gap-2">
+            <span className="bg-primary w-1 h-5 block rounded-full" />
+            Artigos recentes
+          </h2>
+          <p className="text-sm text-muted-foreground">Conteúdo técnico sobre desenvolvimento web</p>
+        </div>
+        <Link
+          href="/articles"
+          className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+        >
+          Ver todos →
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {featured && <RecentArticleCard {...featured} />}
+        {featured && (
+          <RecentArticleCard
+            key={featured.slug}
+            index={0}
+            slug={featured.slug.split('/').pop()!}
+            title={featured.title}
+            excerpt={featured.excerpt}
+            date={new Date(featured.date).toLocaleDateString('pt-BR', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            })}
+            readTime={featured.readTime}
+            tag={featured.tag}
+            image={featured.image}
+          />
+        )}
 
-        {filtered.map((article) => (
-          <ArticleCard key={article.title} {...article} />
+        {recent.map((article, i) => (
+          <ArticleCard
+            key={article.slug}
+            index={i + 1}
+            slug={article.slug.split('/').pop()!}
+            title={article.title}
+            excerpt={article.excerpt}
+            date={new Date(article.date).toLocaleDateString('pt-BR', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            })}
+            readTime={article.readTime}
+            tag={article.tag}
+            image={article.image}
+          />
         ))}
       </div>
     </section>

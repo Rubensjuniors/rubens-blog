@@ -4,10 +4,9 @@ import { SocialLinks } from '@/client/shared/components/socialLinks'
 import { ToggleThemeButton } from '@/client/shared/components/toggleThemeButton'
 
 const navLinks = [
-  { label: 'Início', href: '#', active: true },
-  { label: 'Artigos', href: '#artigos' },
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Contato', href: '#contato' }
+  { label: 'Início', href: '/', active: true },
+  { label: 'Artigos', href: '/articles' },
+  { label: 'Sobre', href: '/about' }
 ]
 
 export function Header() {
@@ -24,6 +23,7 @@ export function Header() {
               className={`px-3.5 py-2 rounded-md text-sm transition-all duration-150 ${
                 link.active ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
               }`}
+              prefetch
             >
               {link.label}
             </Link>

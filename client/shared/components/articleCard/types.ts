@@ -5,4 +5,8 @@ export interface ArticleCardProps {
   date: string
   readTime: string
   tag: string
+  index: number
+  slug: string
 }
+
+export interface FeaturedArticleCardProps extends ArticleCardProps {}
