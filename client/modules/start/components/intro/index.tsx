@@ -1,5 +1,7 @@
+import { articles } from '#content'
 
 export function Intro() {
+  const count = articles.filter((a) => a.published).length
   return (
     <section className="max-w-6xl mx-auto py-6 md:py-28">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
@@ -14,9 +16,8 @@ export function Intro() {
             arquitetura e as decisões que tornam o código mais elegante — uma linha de cada vez.
           </p>
 
-          {/* TODO pegar quantidade de artigos */}
           <span className="text-xs text-muted-foreground font-mono uppercase tracking-wider">
-            12 artigos publicados
+            {count} {count === 1 ? 'artigo publicado' : 'artigos publicados'}
           </span>
         </div>
       </div>

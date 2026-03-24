@@ -3,7 +3,7 @@ import { articles } from '#content'
 import { ArticleCard } from '@shared/components/articleCard'
 import { RecentArticleCard } from '@shared/components/articleCard/recentArticleCard'
 
-const RECENT_LIMIT = 4
+const RECENT_LIMIT = 3
 
 export function ArticlesSection() {
   const published = articles
@@ -25,7 +25,7 @@ export function ArticlesSection() {
         </div>
         <Link
           href="/articles"
-          className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+          className="hidden md:block text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
         >
           Ver todos →
         </Link>
@@ -67,6 +67,15 @@ export function ArticlesSection() {
             image={article.image}
           />
         ))}
+      </div>
+
+      <div className='flex items-center justify-center'>
+        <Link
+          href="/articles"
+          className="text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
+        >
+          Ver todos →
+        </Link>
       </div>
     </section>
   )
