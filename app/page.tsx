@@ -1,3 +1,5 @@
+import { StartPage } from '@/client/modules/start'
+
 export default function Page() {
-  return <div>ols</div>
+  return <StartPage />
 }

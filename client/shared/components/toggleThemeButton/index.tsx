@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
@@ -8,9 +9,18 @@ import { cn } from '@/client/shared/lib/utils'
 
 export function ToggleThemeButton({ className }: React.HTMLAttributes<HTMLButtonElement>) {
   const { setTheme, theme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark')
+  }
+
+  if (!mounted) {
+    return (
+      <Button className={cn(className)} variant="outline" size="icon" aria-label="Toggle theme" disabled />
+    )
   }
 
   return (

@@ -1,16 +1,24 @@
-import { Geist_Mono, Roboto } from 'next/font/google'
+import { Geist, Fraunces } from 'next/font/google'
 
 import '../client/shared/styles/globals.css'
 import { ThemeProvider } from '@/client/shared/context/theme-provider'
 import { cn } from '@/client/shared/lib/utils'
 import { Structor } from '@/client/modules/structor'
+import { Metadata } from 'next'
+import { siteConfig } from '@/client/config/siteConfig'
 
-const roboto = Roboto({ subsets: ['latin'], variable: '--font-sans' })
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-display', axes: ['SOFT', 'WONK'] })
 
-const fontMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono'
-})
+export const metadata: Metadata = {
+  title: {
+    template: '%s | Rubens Junio',
+    default: 'Rubens Junio'
+  },
+  icons: [{ rel: 'icon', url: '/assets/icons/Favicons.svg' }],
+  description: siteConfig.subtitle,
+  authors: [{ name: 'Rubens Junio' }]
+}
 
 export default function RootLayout({
   children
@@ -21,7 +29,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn('antialiased', fontMono.variable, 'font-sans', roboto.variable)}
+      className={cn('antialiased', 'font-sans', geist.variable, fraunces.variable)}
     >
       <body className="min-h-screen">
         <ThemeProvider>

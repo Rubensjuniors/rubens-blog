@@ -8,7 +8,7 @@ export function Logo() {
         <AvatarImage src="https://avatars.githubusercontent.com/u/104171589?v=4" alt="Rubens Junio" />
         <AvatarFallback className="text-xs font-bold">RJ</AvatarFallback>
       </Avatar>
-      <div className="flex flex-col -space-y-1">
+      <div className="flex flex-col -space-y-0.8">
         <span className="text-foreground font-display text-sm sm:text-base font-semibold tracking-tight">
           rubens<span className="text-primary">junio</span>
         </span>
