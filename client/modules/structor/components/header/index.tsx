@@ -1,10 +1,10 @@
-import Link from 'next/link'
+import { NavLink } from '@/client/shared/components/navLink'
 import { Logo } from '@/client/shared/components/logo'
 import { SocialLinks } from '@/client/shared/components/socialLinks'
 import { ToggleThemeButton } from '@/client/shared/components/toggleThemeButton'
 
 const navLinks = [
-  { label: 'Início', href: '/', active: true },
+  { label: 'Início', href: '/' },
   { label: 'Artigos', href: '/articles' },
   { label: 'Sobre', href: '/about' }
 ]
@@ -17,16 +17,16 @@ export function Header() {
 
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
-            <Link
+            <NavLink
               key={link.label}
               href={link.href}
-              className={`px-3.5 py-2 rounded-md text-sm transition-all duration-150 ${
-                link.active ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
-              }`}
+              className="px-3.5 py-2 rounded-md text-sm transition-all duration-150"
+              activeClassName="text-foreground font-medium"
+              inactiveClassName="text-muted-foreground hover:text-foreground"
               prefetch
             >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
@@ -39,17 +39,15 @@ export function Header() {
       <div className="md:hidden border-t border-border">
         <nav className="flex overflow-x-auto scrollbar-hide px-4 gap-1">
           {navLinks.map((link) => (
-            <Link
+            <NavLink
               key={link.label}
               href={link.href}
-              className={`shrink-0 px-4 py-2.5 text-sm whitespace-nowrap border-b-2 transition-all duration-150 ${
-                link.active
-                  ? 'text-foreground font-medium border-primary'
-                  : 'text-muted-foreground border-transparent hover:text-foreground'
-              }`}
+              className="shrink-0 px-4 py-2.5 text-sm whitespace-nowrap border-b-2 transition-all duration-150"
+              activeClassName="text-foreground font-medium border-primary"
+              inactiveClassName="text-muted-foreground border-transparent hover:text-foreground"
             >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       </div>
