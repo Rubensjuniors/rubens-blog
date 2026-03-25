@@ -6,7 +6,7 @@ export function Structor({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-6xl px-4">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 flex-1 w-full">{children}</main>
       <Footer />
     </>
   )

@@ -31,7 +31,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn('antialiased', 'font-sans', geist.variable, fraunces.variable)}
     >
-      <body className="min-h-screen">
+      <body className="min-h-screen flex flex-col">
         <ThemeProvider>
           <Structor>{children}</Structor>
         </ThemeProvider>
