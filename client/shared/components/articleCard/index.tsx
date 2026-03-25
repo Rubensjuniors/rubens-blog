@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { ArticleCardProps } from './types'
+import Image from 'next/image'
 
 export function ArticleCard({ title, excerpt, date, readTime, tag, image, slug }: ArticleCardProps) {
   return (
@@ -8,11 +9,15 @@ export function ArticleCard({ title, excerpt, date, readTime, tag, image, slug }
       <Link href={`/articles/${slug}`} prefetch>
         <div className="rounded-xl overflow-hidden border border-border hover:border-glow hover:shadow-glow transition-all duration-300 bg-card h-full flex flex-col">
           <div className="relative h-44 overflow-hidden">
-            <img
-              src={image}
-              alt={title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            {image && (
+              <Image
+                src={image}
+                alt={title}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            )}
             <div className="absolute top-3 left-3">
               <span className="text-[10px] font-mono font-medium text-primary-foreground bg-primary/90 backdrop-blur-sm px-2 py-0.5 rounded uppercase tracking-[0.12em]">
                 {tag}
