@@ -8,11 +8,11 @@ published: true
 image: /images/posts/escoposNoJs/banner.png
 ---
 
-# Escopo Global
+## Escopo Global
 
 O escopo global é onde temos as variáveis, funções e objetos que são acessíveis em qualquer lugar do código. Em JavaScript, qualquer variável ou função declarada fora de outras funções ou blocos pertence ao escopo global.
 
-## Exemplo
+### Exemplo
 
 ```javascript
 const name = 'Oliver queen'
@@ -26,7 +26,7 @@ showName() // 'Oliver queen'
 
 Declaramos a variável **name** no escopo global e criamos uma função **showName** que exibe a variável **name**. Como declaramos a variável **name** no escopo global, conseguimos ter acesso a ela em qualquer lugar do código.
 
-# Escopo de Função
+## Escopo de Função
 
 No escopo de função, as variáveis declaradas dentro do escopo da função só podem ser acessadas dentro daquele escopo. Esse comportamento acontece independente da palavra-chave usada: **var, let ou const.**
 
@@ -41,7 +41,9 @@ showFullName() // 'Rebeca smith Miranda'
 console.log(fullName) // Uncaught ReferenceError: fullName is not defined
 ```
 
-# Escopo de Bloco
+A variável **fullName** não está disponível fora do escopo da função **showFullName**, por isso o erro **"fullName is not defined"**. Ela fica disponível apenas dentro do escopo da função.
+
+## Escopo de Bloco
 
 O escopo de bloco se refere à visibilidade de variáveis dentro de blocos delimitados por chaves: **if, for, while e outras.**
 
@@ -54,7 +56,7 @@ if (true) {
 console.log(name) // Uncaught ReferenceError: name is not defined
 ```
 
-Ao utilizar **var**, a variável é vazada para fora do escopo:
+A variável **name** só está disponível dentro do escopo da condicional. Note que usamos **let** — essa keyword, assim como **const**, permite trabalhar com escopo de bloco, diferente de **var**.
 
 ```javascript
 if (true) {
@@ -65,7 +67,9 @@ if (true) {
 console.log(name) // 'Rebeca'
 ```
 
-# Escopo Léxico
+Ao utilizar **var**, a variável é vazada para fora do escopo da condição. Esse comportamento é chamado de "hoisting".
+
+## Escopo Léxico
 
 O escopo léxico significa que as funções são capazes de acessar variáveis definidas em seu escopo pai. O JavaScript procura uma variável primeiro no próprio escopo da função e, se não a encontrar, busca no escopo da função pai, até alcançar o escopo global.
 
@@ -83,8 +87,24 @@ const functionExter = () => {
 functionExter() // 'FACA'
 ```
 
-Esta relação segue somente o fluxo de fora para dentro.
+A função **functionInter** tem acesso à variável **obj** pois ela está dentro da função **functionExter**. Mas esta relação segue somente o fluxo de fora para dentro.
 
-# Conclusão
+```javascript
+const functionExter = () => {
+  console.log(obj.toUpperCase())
+
+  const functionInter = () => {
+    const obj = 'faca'
+  }
+
+  functionInter()
+}
+
+functionExter() // Uncaught ReferenceError: obj is not defined
+```
+
+Se declarar uma variável dentro de **functionInter**, não é possível acessá-la fora do escopo dessa função.
+
+## Conclusão
 
 Compreender os diferentes tipos de escopos é fundamental para escrever código claro, eficiente e livre de erros. Ao dominar esses conceitos, os desenvolvedores podem criar soluções mais robustas e compreender melhor o comportamento de seus programas.

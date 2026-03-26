@@ -8,11 +8,11 @@ published: true
 image: /images/posts/closures/closures.png
 ---
 
-# O que São Closures?
+## O que São Closures?
 
 Em JavaScript, as Closures são criadas sempre que uma função é criada, onde uma função interna tem acesso às variáveis da função externa, assim criando uma cadeia de escopos, sendo eles: escopo local, o escopo da função externa e o escopo global.
 
-## Exemplo 1
+### Exemplo 1
 
 ```javascript
 const showName = () => {
@@ -32,7 +32,9 @@ name() // 'Otavio Junio'
 
 No exemplo acima, temos duas funções: uma externa (showName) e uma interna (fullName). A função fullName possui uma variável declarada em seu escopo local, mas também tem acesso às variáveis dentro da função externa showName.
 
-## Exemplo 2
+Note que ao atribuirmos a função showName à variável name, assim que executarmos a variável name usando (), pois o que está retornando da função showName é uma função, vamos obter 'Otavio Junio' no console.
+
+### Exemplo 2
 
 ```javascript
 function count() {
@@ -57,12 +59,16 @@ activeCount.increment() // 1
 activeCount.decrement() // 0
 ```
 
-Na função count, temos uma variável num e outras duas funções, increment e decrement. Tanto a função increment quanto a decrement têm acesso às variáveis dentro da função externa count.
+Na função count, temos uma variável num e outras duas funções, increment e decrement. Tanto a função increment quanto a decrement não possuem nenhuma variável local própria; no entanto, elas têm acesso às variáveis dentro da função externa count. Portanto, elas podem usar a variável num declarada em count.
 
-# Como isso é possível?
+Note que retornamos um objeto na função count. Assim, ao atribuirmos a função count à variável activeCount e chamá-la, colocando um ponto (**.**), podemos ter acesso tanto à função increment quanto à decrement.
+
+## Como isso é possível?
 
 O JavaScript procura uma variável primeiro no próprio escopo da função e, se não a encontrar, busca no escopo da função pai, e assim por diante, até alcançar o escopo global. Isso é um conceito do escopo léxico no JavaScript.
 
-# Observações finais
+Note que dentro de fullName usamos duas variáveis para exibir no console: name e lastName. Como não temos essas variáveis no nosso escopo local, o JavaScript passa para o escopo da função pai (showName). Ele encontra lastName, mas name não está no escopo da função pai, então ele passa para o escopo global, onde a variável name está declarada.
 
-Entender os detalhes básicos de como as closures funcionam torna muito mais fácil detectá-las em nossos códigos, sem mencionar que evita muita dor de cabeça na hora de depurar.
+## Observações finais
+
+Espero que este post tenha sido útil para compreender o que são closures em JavaScript. Entender os detalhes básicos de como elas funcionam torna muito mais fácil detectar closures em nossos códigos, sem mencionar que evita muita dor de cabeça na hora de depurar.

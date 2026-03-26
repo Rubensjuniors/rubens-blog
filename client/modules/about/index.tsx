@@ -3,7 +3,7 @@ import { Briefcase, GraduationCap } from 'lucide-react'
 import { Profile } from './types'
 import { parseBold } from '@shared/lib/parse-bold'
 
-const API_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+const API_URL = process.env.NEXT_PUBLIC_SITE_URL
 
 async function getProfile(): Promise<Profile> {
   const res = await fetch(`${API_URL}/api/profile`, { next: { revalidate: 0 } })

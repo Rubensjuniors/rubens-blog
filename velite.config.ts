@@ -1,4 +1,5 @@
 import { defineConfig, defineCollection, s } from 'velite'
+import rehypeSlug from 'rehype-slug'
 import rehypePrettyCode from 'rehype-pretty-code'
 
 const articles = defineCollection({
@@ -28,11 +29,12 @@ export default defineConfig({
   },
   mdx: {
     rehypePlugins: [
+      rehypeSlug,
       [
         rehypePrettyCode,
         {
           theme: {
-            dark: 'github-dark-dimmed',
+            dark: 'one-dark-pro',
             light: 'github-light'
           },
           keepBackground: true,
