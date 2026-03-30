@@ -13,7 +13,7 @@ export function ArticleHeader({ title, tag, date, readTime, image }: ArticleHead
   return (
     <header className="mb-12 space-y-6">
       {image && (
-        <div className="relative w-full aspect-2/1 rounded-xl overflow-hidden">
+        <div className="relative hidden md:block w-full aspect-2/1 rounded-xl overflow-hidden">
           <Image
             src={image}
             alt={`Banner ${title}`}

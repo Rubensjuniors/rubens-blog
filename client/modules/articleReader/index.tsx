@@ -15,7 +15,7 @@ export function ArticleReader({ article }: ArticleReaderProps) {
     <>
       <ReadingProgress />
 
-      <div className="max-w-6xl mx-auto py-6 md:py-12">
+      <div className="max-w-6xl mx-auto py-6 md:py-12 overflow-x-hidden">
         <Link
           href="/articles"
           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 group"
@@ -25,7 +25,7 @@ export function ArticleReader({ article }: ArticleReaderProps) {
         </Link>
 
         <div className="grid lg:grid-cols-[1fr_220px] gap-12 lg:gap-16">
-          <div>
+          <div className="min-w-0">
             <ArticleHeader
               title={article.title}
               tag={article.tag}

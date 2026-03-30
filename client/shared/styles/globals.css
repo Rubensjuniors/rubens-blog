@@ -156,7 +156,7 @@ html:not(.dark) [data-rehype-pretty-code-figure] span {
 
 /* rehype-pretty-code */
 [data-rehype-pretty-code-figure] {
-  @apply my-6 overflow-hidden rounded-xl border border-border/50 text-sm;
+  @apply my-6 overflow-hidden rounded-xl border border-border/50 text-sm max-w-full;
 }
 
 [data-rehype-pretty-code-figure] > figcaption,

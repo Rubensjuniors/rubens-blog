@@ -14,7 +14,7 @@ function getMDXComponent(code: string) {
 export function MDXContent({ code }: MDXContentProps) {
   const Component = getMDXComponent(code)
   return (
-    <article className="prose prose-neutral dark:prose-invert max-w-none">
+    <article className="prose prose-neutral dark:prose-invert max-w-none overflow-x-hidden">
       <Component />
     </article>
   )
