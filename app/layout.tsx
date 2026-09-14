@@ -1,6 +1,6 @@
 import { Geist, Fraunces } from 'next/font/google'
 
-import '../client/shared/styles/globals.css'
+import '@/client/shared/styles/globals.css'
 import { ThemeProvider } from '@/client/shared/context/theme-provider'
 import { cn } from '@/client/shared/lib/utils'
 import { Structor } from '@/client/modules/structor'
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: '%s | Rubens Junio',
     default: 'Rubens Junio'
   },
-  icons: [{ rel: 'icon', url: '/assets/icons/Favicons.svg' }],
+  icons: [{ rel: 'icon', url: '/logo.svg' }],
   description: siteConfig.subtitle,
   authors: [{ name: 'Rubens Junio' }]
 }
